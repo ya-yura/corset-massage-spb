@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://corset-massage-spb.pages.dev"),
   title: "Корсет — студия массажа в Санкт-Петербурге",
   description: "Подберём массаж тела или лица под вашу задачу. Студия «Корсет» рядом с метро Лесная.",
   keywords: ["массаж Санкт-Петербург", "массаж Лесная", "студия массажа Выборгский район", "лимфодренажный массаж Санкт-Петербург"],

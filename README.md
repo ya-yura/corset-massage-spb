@@ -34,7 +34,9 @@ npm run build
 
 ## Ссылки
 
-- Демонстрация: будет добавлена после публикации.
+- Production Site: https://corset-massage-spb.sharikov715025.chatgpt.site
+- GitHub Pages: https://ya-yura.github.io/corset-massage-spb/
+- Репозиторий: https://github.com/ya-yura/corset-massage-spb
 - Яндекс Карты: https://yandex.ru/maps/org/korset/114489144047/
 - 2ГИС: https://2gis.ru/spb/firm/70000001114232317
 
