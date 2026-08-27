@@ -1,4 +1,4 @@
-import { cp, mkdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -17,6 +17,12 @@ if (!response.ok) throw new Error(`Static export failed with ${response.status}`
 await rm(docs, { recursive: true, force: true });
 await mkdir(docs, { recursive: true });
 await writeFile(join(docs, "index.html"), await response.text());
-await cp(join(root, "dist", "client"), docs, { recursive: true });
+const client = join(root, "dist", "client");
+const scopedDir = basePath.replace(/^\/+/, "").replace(/\/+$/, "");
+for (const entry of await readdir(client, { withFileTypes: true })) {
+  if (entry.name === scopedDir) continue;
+  await cp(join(client, entry.name), join(docs, entry.name), { recursive: true });
+}
+if (scopedDir) await cp(join(client, scopedDir), docs, { recursive: true });
 await writeFile(join(docs, ".nojekyll"), "");
 console.log(`GitHub Pages snapshot written to ${docs}`);
