@@ -21,6 +21,7 @@ test("server-renders the Korset landing page", async () => {
   assert.match(html, /Подберём массаж/);
   assert.match(html, /79119241166/);
   assert.match(html, /Александра Матросова, 8к1/);
+  assert.match(html, /hero-massage\.png/);
   assert.match(html, /yandex\.ru\/map-widget/);
   assert.match(html, /HealthAndBeautyBusiness/);
   assert.doesNotMatch(html, /codex-preview|Your site is taking shape|SkeletonPreview|react-loading-skeleton/i);

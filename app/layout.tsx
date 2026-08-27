@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const assetPath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
   title: "Корсет — студия массажа в Санкт-Петербурге",
   description: "Подберём массаж тела или лица под вашу задачу. Студия «Корсет» рядом с метро Лесная.",
@@ -16,7 +18,7 @@ export const metadata: Metadata = {
     title: "Корсет — студия массажа в Санкт-Петербурге",
     description: "Подберём массаж тела или лица под вашу задачу.",
   },
-  icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
+  icons: { icon: `${assetPath}/favicon.svg`, shortcut: `${assetPath}/favicon.svg` },
 };
 
 const localBusiness = {
